@@ -42,7 +42,7 @@ export async function searchLibraries(query: string, libraryName: string): Promi
 
   const response = await fetch(url, { headers: authHeaders() });
   if (!response.ok) {
-    return { results: [], error: await parseErrorResponse(response) };
+    throw new Error(await parseErrorResponse(response));
   }
   return (await response.json()) as SearchResponse;
 }
@@ -54,7 +54,7 @@ export async function fetchLibraryContext(query: string, libraryId: string): Pro
 
   const response = await fetch(url, { headers: authHeaders() });
   if (!response.ok) {
-    return parseErrorResponse(response);
+    throw new Error(await parseErrorResponse(response));
   }
 
   const text = await response.text();
